@@ -10,7 +10,6 @@ dependencies = [
     "qdrant-client>=1.15.1",
     "requests>=2.32.3",
     "streamlit>=1.55.0",
-    "ujson>=5.10.0",
 ]
 
 [project.scripts]

@@ -2,7 +2,7 @@ from collections.abc import Callable
 from typing import Any
 
 import requests
-import ujson
+import json
 from exa_py import Exa
 
 from agentic_chat.tools import build_tool_schemas, default_tool_choice, execute_tool
@@ -31,7 +31,7 @@ def parse_tool_arguments(raw_arguments: str | None) -> dict[str, Any]:
         return {}
 
     try:
-        parsed = ujson.loads(raw_arguments)
+        parsed = json.loads(raw_arguments)
     except ValueError:
         return {}
 
@@ -117,7 +117,7 @@ class OpenRouterClient:
         response = requests.post(
             API_URL,
             headers=self.headers,
-            data=ujson.dumps(payload),
+            data=json.dumps(payload),
             timeout=self.timeout,
         )
         if not response.ok:
@@ -249,7 +249,7 @@ class OpenRouterClient:
                     {
                         "role": "tool",
                         "tool_call_id": tool_call_id,
-                        "content": ujson.dumps(tool_output),
+                        "content": json.dumps(tool_output),
                     }
                 )
 

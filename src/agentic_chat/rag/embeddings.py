@@ -1,7 +1,7 @@
 from typing import Any
 
 import requests
-import ujson
+import json
 
 
 EMBEDDINGS_API_URL = "https://openrouter.ai/api/v1/embeddings"
@@ -32,7 +32,7 @@ class OpenRouterEmbeddingsClient:
         response = requests.post(
             EMBEDDINGS_API_URL,
             headers=self.headers,
-            data=ujson.dumps(payload),
+            data=json.dumps(payload),
             timeout=self.timeout,
         )
         if not response.ok:

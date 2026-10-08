@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 import requests
-import ujson
+import json
 
 from agentic_chat.externals.openrouter import (
     API_URL,
@@ -69,7 +69,7 @@ def test_send_chat_runs_date_tool_for_date_question(
         idx = call_index["value"]
         call_index["value"] += 1
 
-        payload = ujson.loads(kwargs["data"])
+        payload = json.loads(kwargs["data"])
         if idx == 0:
             assert (
                 payload.get("tool_choice", {}).get("function", {}).get("name")
@@ -146,7 +146,7 @@ def test_send_chat_uses_exa_tool_for_news_when_available(
         assert url == API_URL
         idx = call_index["value"]
         call_index["value"] += 1
-        payload = ujson.loads(kwargs["data"])
+        payload = json.loads(kwargs["data"])
 
         if idx == 0:
             assert (
@@ -208,7 +208,7 @@ def test_send_chat_retries_when_model_returns_only_reasoning(
         assert url == API_URL
         idx = call_index["value"]
         call_index["value"] += 1
-        payload = ujson.loads(kwargs["data"])
+        payload = json.loads(kwargs["data"])
 
         if idx == 0:
             return FakeResponse(
